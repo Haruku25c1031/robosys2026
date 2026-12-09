@@ -1,21 +1,28 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # SPDX-FileCopyrightText: 2026 Haruki Kanno
 # SPDX-License-Identifier: BSD-3-Clause
 
-import sys
 import re
+import sys
 
-def main():
+EMAIL_PATTERN = re.compile(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}')
+PHONE_PATTERN = re.compile(r'(?<!\d)0\d{1,4}-?\d{1,4}-?\d{3,4}(?!\d)')
+
+
+def mask_text(text: str) -> str:
+    text = EMAIL_PATTERN.sub('***@***.***', text)
+    text = PHONE_PATTERN.sub('***-****-****', text)
+    return text
+
+
+def main() -> None:
     try:
-        input_text = sys.stdin.read()
+        for line in sys.stdin:
+            sys.stdout.write(mask_text(line))
     except Exception as e:
-        print(f"Error reading input: {e}", file=sys.stderr)
+        sys.stderr.write(f"Error: {e}\n")
         sys.exit(1)
 
-    masked_text = re.sub(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', '***@***.***', input_text)
-    masked_text = re.sub(r'\b\d{10,11}\b', '***-****-****', masked_text)
-
-    print(masked_text, end="")
 
 if __name__ == '__main__':
     main()
