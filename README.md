@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # robosys2026
 
 ![test](https://github.com/Haruku25c1031/robosys2026/actions/workflows/test.yml/badge.svg)
@@ -45,4 +44,3 @@ echo "連絡先: test@example.com / 090-1234-5678" | ./mask-text
 
 * このソフトウェアパッケージは、3条項BSDライセンス（BSD-3-Clause）の下、再頒布および使用が許可されます。
 * © 2026 Haruki Kanno
-EOF
